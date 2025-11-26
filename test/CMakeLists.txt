@@ -15,7 +15,6 @@ add_executable(tests
 
 target_link_libraries(tests gtest_main)
 
-# Подключаем исходники проекта
 target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/include)
 target_sources(tests PRIVATE
     ${CMAKE_SOURCE_DIR}/src/NPC.cpp
@@ -24,7 +23,6 @@ target_sources(tests PRIVATE
     ${CMAKE_SOURCE_DIR}/src/Observer.cpp
 )
 
-# Копируем тестовый файл
 configure_file(test_data.txt ${CMAKE_CURRENT_BINARY_DIR}/test_data.txt COPYONLY)
 
 include(GoogleTest)

@@ -1,4 +1,3 @@
-// test/test_save_load.cpp
 #include <gtest/gtest.h>
 #include "DungeonEditor.h"
 #include <filesystem>
@@ -8,7 +7,6 @@ TEST(SaveLoad, FullCycle)
 {
     const std::string filename = "test_save.txt";
 
-    // Удаляем файл, если он остался от прошлого запуска
     std::filesystem::remove(filename);
 
     {
@@ -19,7 +17,7 @@ TEST(SaveLoad, FullCycle)
     }
 
     DungeonEditor editor2;
-    editor2.loadFromFile(filename); // теперь точно загрузится 2
+    editor2.loadFromFile(filename);
 
     testing::internal::CaptureStdout();
     editor2.printAll();
@@ -31,5 +29,5 @@ TEST(SaveLoad, FullCycle)
                                                               << output;
     EXPECT_TRUE(output.find("Странствующий рыцарь") != std::string::npos || output.find("рыцарь") != std::string::npos);
 
-    std::filesystem::remove(filename); // чистим за собой
+    std::filesystem::remove(filename);
 }

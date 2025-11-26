@@ -104,14 +104,13 @@ void DungeonEditor::loadFromFile(const std::string &filename)
         if (line.empty())
             continue;
 
-        // Находим первую и последнюю кавычку
         size_t start = line.find('"');
         size_t end = line.find('"', start + 1);
         if (start == std::string::npos || end == std::string::npos)
             continue;
 
         std::string type = line.substr(start + 1, end - start - 1);
-        std::istringstream rest(line.substr(end + 1)); // всё после закрывающей кавычки
+        std::istringstream rest(line.substr(end + 1)); 
 
         std::string name;
         int x, y;
