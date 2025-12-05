@@ -110,7 +110,7 @@ void DungeonEditor::loadFromFile(const std::string &filename)
             continue;
 
         std::string type = line.substr(start + 1, end - start - 1);
-        std::istringstream rest(line.substr(end + 1)); 
+        std::istringstream rest(line.substr(end + 1));
 
         std::string name;
         int x, y;
@@ -126,59 +126,17 @@ void DungeonEditor::loadFromFile(const std::string &filename)
     std::cout << "Загружено " << count << " NPC из " << filename << "\n";
 }
 
+#include "FightVisitor.h"
+
 void DungeonEditor::startBattle(double range)
 {
-    std::set<NPC *> survivors;
     std::set<NPC *> dead;
 
-    for (auto &npc : npcs)
-    {
-        survivors.insert(npc.get());
-    }
+    FightVisitor visitor(range, dead, observers);
+    visitor.performAllBattles(npcs);
 
-    for (auto it1 = survivors.begin(); it1 != survivors.end(); ++it1)
-    {
-        NPC *a = *it1;
-        if (dead.count(a))
-            continue;
-
-        for (auto it2 = std::next(it1); it2 != survivors.end(); ++it2)
-        {
-            NPC *b = *it2;
-            if (dead.count(b))
-                continue;
-
-            if (a->distanceTo(b) <= range)
-            {
-                bool a_kills_b = b->isKilledBy(*a);
-                bool b_kills_a = a->isKilledBy(*b);
-
-                if (a_kills_b && b_kills_a)
-                {
-                    std::string msg = a->getName() + " и " + b->getName() + " убили друг друга!";
-                    notifyObservers(msg);
-                    dead.insert(a);
-                    dead.insert(b);
-                }
-                else if (a_kills_b)
-                {
-                    std::string msg = a->getName() + " убил " + b->getName() + "!";
-                    notifyObservers(msg);
-                    dead.insert(b);
-                }
-                else if (b_kills_a)
-                {
-                    std::string msg = b->getName() + " убил " + a->getName() + "!";
-                    notifyObservers(msg);
-                    dead.insert(a);
-                }
-            }
-        }
-    }
-
-    npcs.erase(
-        std::remove_if(npcs.begin(), npcs.end(),
-                       [&dead](const auto &ptr)
-                       { return dead.count(ptr.get()); }),
-        npcs.end());
+    npcs.erase(std::remove_if(npcs.begin(), npcs.end(),
+                              [&dead](const auto &p)
+                              { return dead.count(p.get()); }),
+               npcs.end());
 }

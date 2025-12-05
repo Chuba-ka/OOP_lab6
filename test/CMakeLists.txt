@@ -16,11 +16,13 @@ add_executable(tests
 target_link_libraries(tests gtest_main)
 
 target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/include)
+
 target_sources(tests PRIVATE
     ${CMAKE_SOURCE_DIR}/src/NPC.cpp
     ${CMAKE_SOURCE_DIR}/src/Factory.cpp
-    ${CMAKE_SOURCE_DIR}/src/DungeonEditor.cpp
     ${CMAKE_SOURCE_DIR}/src/Observer.cpp
+    ${CMAKE_SOURCE_DIR}/src/DungeonEditor.cpp
+    ${CMAKE_SOURCE_DIR}/src/FightVisitor.cpp  
 )
 
 configure_file(test_data.txt ${CMAKE_CURRENT_BINARY_DIR}/test_data.txt COPYONLY)

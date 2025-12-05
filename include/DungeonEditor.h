@@ -9,6 +9,9 @@
 class DungeonEditor
 {
 private:
+    std::vector<Observer *> &getObservers() { return observers; }
+    const std::vector<std::unique_ptr<NPC>> &getNPCs() const { return npcs; }
+
     std::vector<std::unique_ptr<NPC>> npcs;
     std::vector<Observer *> observers;
     NPCFactory factory;

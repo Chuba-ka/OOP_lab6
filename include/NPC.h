@@ -1,5 +1,8 @@
 #pragma once
 #include <string>
+#include <cmath>
+
+class FightVisitor;
 
 class NPC
 {
@@ -8,52 +11,44 @@ protected:
     int x, y;
 
 public:
-    NPC(const std::string &name, int x, int y);
+    NPC(const std::string &n, int xx, int yy) : name(n), x(xx), y(yy) {}
     virtual ~NPC() = default;
 
-    const std::string &getName() const;
-    int getX() const;
-    int getY() const;
     virtual std::string getType() const = 0;
+    const std::string &getName() const { return name; }
+    int getX() const { return x; }
+    int getY() const { return y; }
 
-    double distanceTo(const NPC *other) const;
+    double distanceTo(const NPC *other) const
+    {
+        int dx = x - other->x;
+        int dy = y - other->y;
+        return std::sqrt(dx * dx + dy * dy);
+    }
 
-    virtual bool acceptKillFrom(const class Knight &) const = 0;
-    virtual bool acceptKillFrom(const class Druid &) const = 0;
-    virtual bool acceptKillFrom(const class Elf &) const = 0;
-
-    bool isKilledBy(const NPC &attacker) const;
+    virtual void accept(FightVisitor &visitor) = 0;
 };
 
 class Knight : public NPC
 {
 public:
-    Knight(const std::string &name, int x, int y);
-    std::string getType() const override;
-
-    bool acceptKillFrom(const Knight &) const override;
-    bool acceptKillFrom(const Druid &) const override;
-    bool acceptKillFrom(const Elf &) const override;
+    Knight(const std::string &n, int x, int y) : NPC(n, x, y) {}
+    std::string getType() const override { return "Странствующий рыцарь"; }
+    void accept(FightVisitor &v) override;
 };
 
 class Druid : public NPC
 {
 public:
-    Druid(const std::string &name, int x, int y);
-    std::string getType() const override;
-
-    bool acceptKillFrom(const Knight &) const override;
-    bool acceptKillFrom(const Druid &) const override;
-    bool acceptKillFrom(const Elf &) const override;
+    Druid(const std::string &n, int x, int y) : NPC(n, x, y) {}
+    std::string getType() const override { return "Друид"; }
+    void accept(FightVisitor &v) override;
 };
 
 class Elf : public NPC
 {
 public:
-    Elf(const std::string &name, int x, int y);
-    std::string getType() const override;
-
-    bool acceptKillFrom(const Knight &) const override;
-    bool acceptKillFrom(const Druid &) const override;
-    bool acceptKillFrom(const Elf &) const override;
+    Elf(const std::string &n, int x, int y) : NPC(n, x, y) {}
+    std::string getType() const override { return "Эльф"; }
+    void accept(FightVisitor &v) override;
 };
